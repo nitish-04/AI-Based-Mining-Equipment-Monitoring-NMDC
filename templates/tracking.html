@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Equipment Tracking</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/reports">📄 Reports</a>
+
+</div>
+
+<div class="main">
+
+<h1>📍 Live Equipment Tracking</h1>
+<p>Real-time mining equipment location tracking</p>
+
+<div class="cards">
+
+{% for item in equipment %}
+
+<div class="card">
+
+<h3>{{ item.equipment_id }}</h3>
+
+<p>
+📍 Location:
+{{ item.location }}
+</p>
+
+<p>
+⚙ Status:
+{{ item.status }}
+</p>
+
+<p>
+⚠ Risk:
+{{ item.risk_level }}
+</p>
+
+<p>
+⛽ Fuel:
+{{ item.fuel_level }}%
+</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+<h2>Equipment Location Summary</h2>
+
+<table>
+
+<tr>
+<th>Equipment</th>
+<th>Location</th>
+<th>Status</th>
+<th>Risk</th>
+</tr>
+
+{% for item in equipment %}
+
+<tr>
+
+<td>{{ item.equipment_id }}</td>
+
+<td>{{ item.location }}</td>
+
+<td>{{ item.status }}</td>
+
+<td>{{ item.risk_level }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

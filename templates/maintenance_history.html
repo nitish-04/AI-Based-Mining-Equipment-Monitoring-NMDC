@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Maintenance History</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/dumper-monitor">🚛 Dumper Monitor</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/analytics">📊 Analytics</a>
+<a href="/ai-prediction">🤖 AI Prediction</a>
+<a href="/live-sensors">📡 Live Sensors</a>
+<a href="/maintenance-history">🛠 Maintenance History</a>
+<a href="/reports">📄 Reports</a>
+</div>
+
+<div class="main">
+
+<h1>🛠 Equipment Maintenance History</h1>
+<p>Repair frequency, downtime and maintenance record analysis</p>
+
+<table>
+<tr>
+<th>Equipment ID</th>
+<th>Maintenance Count</th>
+<th>Last Maintenance</th>
+<th>Issue</th>
+<th>Downtime</th>
+<th>Action Taken</th>
+</tr>
+
+{% for item in history %}
+<tr>
+<td>{{ item.equipment_id }}</td>
+<td>{{ item.maintenance_count }}</td>
+<td>{{ item.last_date }}</td>
+<td>{{ item.issue }}</td>
+<td>{{ item.downtime }}</td>
+<td>{{ item.action }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>

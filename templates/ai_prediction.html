@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Failure Prediction</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/analytics">📊 Analytics</a>
+<a href="/ai-prediction">🤖 AI Prediction</a>
+<a href="/reports">📄 Reports</a>
+</div>
+
+<div class="main">
+
+<h1>🤖 AI Failure Prediction</h1>
+<p>Predictive failure probability based on health, fuel, temperature and vibration</p>
+
+<table>
+<tr>
+<th>Equipment</th>
+<th>Health</th>
+<th>Fuel</th>
+<th>Temperature</th>
+<th>Vibration</th>
+<th>Failure Probability</th>
+<th>Risk</th>
+<th>Suggested Action</th>
+</tr>
+
+{% for item in predictions %}
+<tr>
+<td>{{ item.equipment }}</td>
+<td>{{ item.health }}%</td>
+<td>{{ item.fuel }}%</td>
+<td>{{ item.temperature }}°C</td>
+<td>{{ item.vibration }}</td>
+<td>{{ item.probability }}%</td>
+<td>
+{% if item.risk == "High" %}
+<span class="danger-text">{{ item.risk }}</span>
+{% elif item.risk == "Medium" %}
+<span class="warning-text">{{ item.risk }}</span>
+{% else %}
+<span class="safe">{{ item.risk }}</span>
+{% endif %}
+</td>
+<td>{{ item.action }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Equipment</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/reports">📄 Reports</a>
+
+</div>
+
+<div class="main">
+
+<h1>➕ Add New Equipment</h1>
+
+<form method="POST" style="max-width:700px;">
+
+<input type="text"
+name="equipment_id"
+placeholder="Equipment ID"
+required>
+
+<input type="text"
+name="type"
+placeholder="Equipment Type"
+required>
+
+<input type="number"
+name="health_score"
+placeholder="Health Score"
+required>
+
+<input type="number"
+name="fuel_level"
+placeholder="Fuel Level"
+required>
+
+<input type="number"
+name="engine_temp"
+placeholder="Engine Temperature"
+required>
+
+<input type="text"
+name="vibration"
+placeholder="Vibration Level"
+required>
+
+<input type="text"
+name="location"
+placeholder="Location"
+required>
+
+<input type="text"
+name="status"
+placeholder="Status"
+required>
+
+<input type="text"
+name="risk_level"
+placeholder="Risk Level"
+required>
+
+<button type="submit">
+Add Equipment
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

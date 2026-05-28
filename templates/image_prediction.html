@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Image Fault Detection</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/analytics">📊 Analytics</a>
+<a href="/ai-prediction">🤖 AI Prediction</a>
+<a href="/image-prediction">🖼 Image Fault Detection</a>
+<a href="/reports">📄 Reports</a>
+</div>
+
+<div class="main">
+
+<h1>🖼 AI Machine Image Fault Detection</h1>
+<p>Upload mining equipment photo to predict possible visible faults</p>
+
+<div class="card">
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="image" accept="image/*" required>
+
+<br><br>
+
+<button type="submit">
+Predict Fault
+</button>
+
+</form>
+
+</div>
+
+{% if result %}
+
+<div class="cards">
+
+<div class="card">
+<h3>Uploaded Machine Image</h3>
+<img src="/static/uploads/{{ result.image }}" style="width:100%;max-width:450px;border-radius:15px;">
+</div>
+
+<div class="card">
+<h3>Prediction Result</h3>
+<h2>{{ result.fault }}</h2>
+
+<p>
+Risk Level:
+{% if result.risk == "High" %}
+<span class="danger-text">{{ result.risk }}</span>
+{% elif result.risk == "Medium" %}
+<span class="warning-text">{{ result.risk }}</span>
+{% else %}
+<span class="safe">{{ result.risk }}</span>
+{% endif %}
+</p>
+
+<p>
+Suggested Action:
+<b>{{ result.action }}</b>
+</p>
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

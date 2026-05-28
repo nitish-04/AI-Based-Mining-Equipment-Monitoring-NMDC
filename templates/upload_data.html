@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Machine Data</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/analytics">📊 Analytics</a>
+<a href="/ai-prediction">🤖 AI Prediction</a>
+<a href="/image-prediction">🖼 Image Fault Detection</a>
+<a href="/upload-data">📤 Upload Data</a>
+<a href="/reports">📄 Reports</a>
+
+</div>
+
+<div class="main">
+
+<h1>📤 Upload IoT / Machine Data</h1>
+
+<p>
+Upload CSV or Excel files received from NMDC machines or sensors
+</p>
+
+<div class="card">
+
+<form method="POST"
+      enctype="multipart/form-data">
+
+<input
+type="file"
+name="file"
+accept=".csv,.xlsx"
+required>
+
+<br><br>
+
+<button type="submit">
+
+Upload Data
+
+</button>
+
+</form>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h3>Required File Columns</h3>
+
+<p>
+
+equipment_id<br>
+type<br>
+health_score<br>
+fuel_level<br>
+engine_temp<br>
+vibration<br>
+location<br>
+status<br>
+risk_level
+
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>

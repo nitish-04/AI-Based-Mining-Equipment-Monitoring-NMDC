@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analytics Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/analytics">📊 Analytics</a>
+<a href="/reports">📄 Reports</a>
+</div>
+
+<div class="main">
+
+<h1>📊 Equipment Analytics</h1>
+<p>Health score, fuel usage and risk analysis</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Health Score Chart</h3>
+<canvas id="healthChart"></canvas>
+</div>
+
+<div class="card">
+<h3>Fuel Level Chart</h3>
+<canvas id="fuelChart"></canvas>
+</div>
+
+</div>
+
+</div>
+
+<script>
+const equipmentLabels = [
+{% for item in equipment %}
+"{{ item.equipment_id }}",
+{% endfor %}
+];
+
+const healthData = [
+{% for item in equipment %}
+{{ item.health_score }},
+{% endfor %}
+];
+
+const fuelData = [
+{% for item in equipment %}
+{{ item.fuel_level }},
+{% endfor %}
+];
+
+new Chart(document.getElementById("healthChart"), {
+    type: "bar",
+    data: {
+        labels: equipmentLabels,
+        datasets: [{
+            label: "Health Score %",
+            data: healthData
+        }]
+    }
+});
+
+new Chart(document.getElementById("fuelChart"), {
+    type: "line",
+    data: {
+        labels: equipmentLabels,
+        datasets: [{
+            label: "Fuel Level %",
+            data: fuelData
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

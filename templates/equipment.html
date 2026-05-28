@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Equipment Management</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/reports">📄 Reports</a>
+</div>
+
+<div class="main">
+
+<h1>🚜 Equipment Management</h1>
+<a href="/add-equipment">
+    <button>
+    ➕ Add Equipment
+    </button>
+    </a>
+<p>All mining equipment data loaded from SQLite database</p>
+
+<table>
+<tr>
+<th>Equipment ID</th>
+<th>Type</th>
+<th>Health Score</th>
+<th>Fuel Level</th>
+<th>Engine Temp</th>
+<th>Vibration</th>
+<th>Location</th>
+<th>Status</th>
+<th>Risk</th>
+</tr>
+
+{% for item in equipment %}
+<tr>
+<td>{{ item.equipment_id }}</td>
+<td>{{ item.type }}</td>
+<td>{{ item.health_score }}%</td>
+<td>{{ item.fuel_level }}%</td>
+<td>{{ item.engine_temp }}°C</td>
+<td>{{ item.vibration }}</td>
+<td>{{ item.location }}</td>
+<td>{{ item.status }}</td>
+<td>{{ item.risk_level }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>

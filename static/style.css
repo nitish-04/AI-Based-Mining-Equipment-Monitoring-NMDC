@@ -1,0 +1,132 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+.login-body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #020617, #1e3a8a);
+}
+
+.login-card {
+    width: 400px;
+    padding: 40px;
+    background: #111827;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.login-card h1 {
+    color: #60a5fa;
+    font-size: 42px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.demo {
+    margin-top: 20px;
+    color: #93c5fd;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #020617;
+    position: fixed;
+    padding: 25px;
+}
+
+.sidebar h2 {
+    color: #60a5fa;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 20px 0;
+}
+
+.main {
+    margin-left: 300px;
+    padding: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.card {
+    background: #111827;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+.danger {
+    border-left: 5px solid #ef4444;
+}
+
+.warning {
+    border-left: 5px solid #f59e0b;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #111827;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 16px;
+    border-bottom: 1px solid #1f2937;
+    text-align: left;
+}
+
+th {
+    background: #1e293b;
+    color: #93c5fd;
+}
+
+.safe {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.danger-text {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.warning-text {
+    color: #f59e0b;
+    font-weight: bold;
+}

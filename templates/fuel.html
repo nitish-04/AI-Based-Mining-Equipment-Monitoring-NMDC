@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fuel Monitoring</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/reports">📄 Reports</a>
+</div>
+
+<div class="main">
+
+<h1>⛽ Fuel Monitoring</h1>
+<p>Fuel level and consumption status from database</p>
+
+<table>
+<tr>
+<th>Equipment</th>
+<th>Fuel Level</th>
+<th>Location</th>
+<th>Status</th>
+</tr>
+
+{% for item in equipment %}
+<tr>
+<td>{{ item.equipment_id }}</td>
+<td>{{ item.fuel_level }}%</td>
+<td>{{ item.location }}</td>
+<td>
+{% if item.fuel_level < 30 %}
+<span class="danger-text">Refill Required</span>
+{% elif item.fuel_level < 60 %}
+<span class="warning-text">Monitor Fuel</span>
+{% else %}
+<span class="safe">Normal</span>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>

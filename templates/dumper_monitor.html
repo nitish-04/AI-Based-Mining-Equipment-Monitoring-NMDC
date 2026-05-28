@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dumper Load & Shift Monitoring</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/dumper-monitor">🚛 Dumper Monitor</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/analytics">📊 Analytics</a>
+<a href="/ai-prediction">🤖 AI Prediction</a>
+<a href="/live-sensors">📡 Live Sensors</a>
+<a href="/reports">📄 Reports</a>
+</div>
+
+<div class="main">
+
+<h1>🚛 Dumper Load & Shift Monitoring</h1>
+<p>Track dumper trips, load movement and productivity per shift</p>
+
+<table>
+<tr>
+<th>Dumper ID</th>
+<th>Source</th>
+<th>Destination</th>
+<th>Load</th>
+<th>Trips/Shift</th>
+<th>Distance</th>
+<th>Fuel/Trip</th>
+<th>Productivity</th>
+<th>Status</th>
+</tr>
+
+{% for d in dumpers %}
+<tr>
+<td>{{ d.id }}</td>
+<td>{{ d.source }}</td>
+<td>{{ d.destination }}</td>
+<td>{{ d.load }} tons</td>
+<td>{{ d.trips }}</td>
+<td>{{ d.distance }} km</td>
+<td>{{ d.fuel }} L</td>
+<td>{{ d.productivity }} tons/shift</td>
+<td>{{ d.status }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>

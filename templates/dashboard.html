@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NMDC Predictive Maintenance Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/analytics">📊 Analytics</a>
+<a href="/ai-prediction">🤖 AI Prediction</a>
+<a href="/reports">📄 Reports</a>
+<a href="/image-prediction">🖼 Image Fault Detection</a>
+<a href="/upload-data">📤 Upload Data</a>
+<a href="/live-sensors">📡 Live Sensors</a>
+<a href="/dumper-monitor">🚛 Dumper Monitor</a>
+<a href="/emergency">🚨 Emergency Center</a>
+<a href="/maintenance-history">🛠 Maintenance History</a>
+
+</div>
+
+
+<div class="main">
+
+<h1>AI-Based Predictive Maintenance Dashboard</h1>
+
+<p>
+Real-time mining equipment monitoring and failure prediction system
+</p>
+
+
+<div class="cards">
+
+<div class="card">
+<h3>🚜 Total Equipment</h3>
+<h1>{{ total }}</h1>
+</div>
+
+
+<div class="card">
+<h3>✅ Healthy Machines</h3>
+<h1>{{ healthy }}</h1>
+</div>
+
+
+<div class="card danger">
+<h3>⚠ High Risk</h3>
+<h1>{{ high_risk }}</h1>
+</div>
+
+
+<div class="card warning">
+<h3>🔧 Maintenance Due</h3>
+<h1>{{ maintenance_due }}</h1>
+</div>
+
+<div class="card">
+
+    <h3>📡 Live Sensors</h3>
+    
+    <p>
+    Real-time IoT simulation with live updates
+    </p>
+    
+    <a href="/live-sensors">
+    
+    <button style="
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    ">
+    
+    Open Live Sensors
+    
+    </button>
+    
+    </a>
+    
+    </div>
+
+
+<div class="card danger">
+
+<h3>🤖 AI Prediction</h3>
+
+<h1>{{ high_risk }}</h1>
+
+<p>
+Equipment require AI analysis
+</p>
+
+<a href="/ai-prediction">
+
+<button style="
+padding:10px;
+margin-top:10px;
+background:#ef4444;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+">
+
+Open AI Analysis
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+
+
+<h2>Equipment Status</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Health</th>
+<th>Fuel</th>
+<th>Status</th>
+<th>Risk</th>
+</tr>
+
+{% for item in equipment %}
+
+<tr>
+
+<td>{{ item.equipment_id }}</td>
+
+<td>{{ item.type }}</td>
+
+<td>{{ item.health_score }}%</td>
+
+<td>{{ item.fuel_level }}%</td>
+
+<td>{{ item.status }}</td>
+
+<td>
+
+{% if item.risk_level=="High" %}
+<span class="danger-text">
+{{ item.risk_level }}
+</span>
+
+{% elif item.risk_level=="Medium" %}
+<span class="warning-text">
+{{ item.risk_level }}
+</span>
+
+{% else %}
+<span class="safe">
+{{ item.risk_level }}
+</span>
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+
+<h2>Recent Alerts</h2>
+
+<table>
+
+<tr>
+<th>Equipment</th>
+<th>Alert</th>
+<th>Severity</th>
+</tr>
+
+{% for alert in alerts %}
+
+<tr>
+
+<td>{{ alert.equipment_id }}</td>
+
+<td>{{ alert.message }}</td>
+
+<td>{{ alert.severity }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

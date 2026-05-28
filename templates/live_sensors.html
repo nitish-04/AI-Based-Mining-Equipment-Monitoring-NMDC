@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Sensor Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+
+<meta http-equiv="refresh" content="5">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/analytics">📊 Analytics</a>
+<a href="/ai-prediction">🤖 AI Prediction</a>
+<a href="/image-prediction">🖼 Image Fault Detection</a>
+<a href="/live-sensors">📡 Live Sensors</a>
+<a href="/upload-data">📤 Upload Data</a>
+<a href="/reports">📄 Reports</a>
+
+</div>
+
+
+<div class="main">
+
+<h1>📡 Live IoT Sensor Dashboard</h1>
+
+<p>
+Real-time sensor simulation for multiple mining machines
+</p>
+
+{% for machine in machines %}
+
+<div class="card">
+
+<h2>{{ machine.equipment }}</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🌡 Temperature</h3>
+<h1>{{ machine.temperature }}°C</h1>
+</div>
+
+<div class="card">
+<h3>⛽ Fuel</h3>
+<h1>{{ machine.fuel }}%</h1>
+</div>
+
+<div class="card">
+<h3>📳 Vibration</h3>
+<h1>{{ machine.vibration }}</h1>
+</div>
+
+<div class="card">
+<h3>⚙ Health</h3>
+<h1>{{ machine.health }}%</h1>
+</div>
+
+<div class="card danger">
+<h3>⚠ Risk Score</h3>
+<h1>{{ machine.risk_score }}%</h1>
+</div>
+
+</div>
+
+<p>
+<b>Risk:</b>
+
+{% if machine.risk=="High" %}
+<span class="danger-text">
+{{ machine.risk }}
+</span>
+
+{% elif machine.risk=="Medium" %}
+<span class="warning-text">
+{{ machine.risk }}
+</span>
+
+{% else %}
+<span class="safe">
+{{ machine.risk }}
+</span>
+{% endif %}
+
+</p>
+
+<p>
+<b>Alert:</b>
+{{ machine.alert }}
+</p>
+
+<p>
+<b>Action:</b>
+{{ machine.action }}
+</p>
+
+</div>
+
+<br>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Predictive Alerts</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>NMDC</h2>
+<p>Predictive Maintenance</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/equipment">🚜 Equipment</a>
+<a href="/tracking">📍 Live Tracking</a>
+<a href="/breakdown">⚠ Breakdown Risk</a>
+<a href="/fuel">⛽ Fuel Monitoring</a>
+<a href="/alerts">🚨 Alerts</a>
+<a href="/reports">📄 Reports</a>
+
+</div>
+
+<div class="main">
+
+<h1>🚨 Predictive Alerts Center</h1>
+
+<p>
+AI-generated equipment alerts and recommendations
+</p>
+
+<table>
+
+<tr>
+<th>Equipment</th>
+<th>Alert Type</th>
+<th>Message</th>
+<th>Severity</th>
+<th>Recommended Action</th>
+</tr>
+
+{% for alert in alerts %}
+
+<tr>
+
+<td>{{ alert.equipment_id }}</td>
+
+<td>{{ alert.alert_type }}</td>
+
+<td>{{ alert.message }}</td>
+
+<td>
+{% if alert.severity=="High" %}
+<span class="danger-text">
+{{ alert.severity }}
+</span>
+
+{% elif alert.severity=="Medium" %}
+<span class="warning-text">
+{{ alert.severity }}
+</span>
+
+{% else %}
+<span class="safe">
+{{ alert.severity }}
+</span>
+{% endif %}
+</td>
+
+<td>{{ alert.action }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
